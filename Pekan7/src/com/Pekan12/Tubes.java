@@ -11,6 +11,8 @@ public class Tubes {
     public static final ArrayList<String> jenis = new ArrayList<>();
     public static final ArrayList<Integer> nominal = new ArrayList<>();
 
+    // Rekursif
+
     public static double hitungTotal(ArrayList<Integer> pengeluaran, int indeks) {
         if (indeks == 0) {
             return pengeluaran.get(0);
