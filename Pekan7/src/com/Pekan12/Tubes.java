@@ -38,6 +38,7 @@ public class Tubes {
                 || jenisTransaksi.equalsIgnoreCase("Pengeluaran");
     }
 
+    //Function
     public static void tambahTransaksi() {
         System.out.print("Nama transaksi: ");
         String namaTransaksi = input.nextLine();
@@ -105,26 +106,48 @@ public class Tubes {
         System.out.println("Posisi data ke-" + (hasil + 1));
     }
 
-    public static void tampilkanRekap() {
-        long pemasukan = 0;
-        long pengeluaran = 0;
+    //Function
+   
+public static void tampilkanRekap() {
+    long pemasukan = 0;
+    long pengeluaran = 0;
 
-        for (int i = 0; i < nama.size(); i++) {
-            int jumlah = nominal.get(i);
-            System.out.println(nama.get(i) + " - " + tanggal.get(i) + " - "
-                    + jenis.get(i) + " - Rp" + jumlah);
+    System.out.println("\n========================================");
+    System.out.println("             REKAP KEUANGAN");
+    System.out.println("========================================");
 
-            if (jenis.get(i).equalsIgnoreCase("Pemasukan")) {
-                pemasukan += jumlah;
-            } else {
-                pengeluaran += jumlah;
-            }
+    System.out.println("+----+----------------+------------+--------------+--------------+");
+    System.out.println("| No | Nama Transaksi | Tanggal    | Jenis        | Nominal      |");
+    System.out.println("+----+----------------+------------+--------------+--------------+");
+
+    for (int i = 0; i < nama.size(); i++) {
+        int jumlah = nominal.get(i);
+
+        System.out.println("| " + (i + 1) + "  | "
+                + nama.get(i) + " | "
+                + tanggal.get(i) + " | "
+                + jenis.get(i) + " | Rp"
+                + jumlah + " |");
+
+        if (jenis.get(i).equalsIgnoreCase("Pemasukan")) {
+            pemasukan += jumlah;
+        } else {
+            pengeluaran += jumlah;
         }
-
-        System.out.println("Total pemasukan: Rp" + pemasukan);
-        System.out.println("Total pengeluaran: Rp" + pengeluaran);
-        System.out.println("Sisa saldo: Rp" + (pemasukan - pengeluaran));
     }
+
+    System.out.println("+----+----------------+------------+--------------+--------------+");
+
+    System.out.println("\n----------------------------------------");
+    System.out.println("RINGKASAN KEUANGAN");
+    System.out.println("----------------------------------------");
+
+    System.out.println("Total Pemasukan   : Rp" + pemasukan);
+    System.out.println("Total Pengeluaran : Rp" + pengeluaran);
+    System.out.println("Sisa Saldo        : Rp" + (pemasukan - pengeluaran));
+
+    System.out.println("========================================");
+}
 
     public static void bubbleSort(ArrayList<Integer> data) {
         for (int i = 0; i < data.size() - 1; i++) {
