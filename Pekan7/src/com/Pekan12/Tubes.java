@@ -102,8 +102,12 @@ public class Tubes {
     }
 
     // K3 - Function / method | K7 - ArrayList | K8 - Sorting
-    public static void urutkanPengeluaran(ArrayList<Integer> data) {
-        bubbleSort(data);
+    public static void urutkanPengeluaran(ArrayList<Integer> data, int metode) {
+        if (metode == 1) {
+            bubbleSort2(data);
+        } else {
+            bubbleSort(data);
+        }
         System.out.println("Hasil pengurutan: " + data);
     }
 
@@ -118,9 +122,14 @@ public class Tubes {
         }
 
         System.out.println("Pengeluaran ditemukan!");
-        System.out.println("Nominal: Rp" + data.get(hasil));
-        System.out.println("Ditemukan pada indeks ke-" + hasil);
-        System.out.println("Posisi data ke-" + (hasil + 1));
+        for (int i = 0; i < nominal.size(); i++) {
+            if (jenis.get(i).equalsIgnoreCase("Pengeluaran")
+                    && nominal.get(i) == cari) {
+                System.out.println("Nama transaksi: " + nama.get(i));
+                System.out.println("Tanggal: " + tanggal.get(i));
+                System.out.println("Nominal: " + formatRupiah(cari));
+            }
+        }
     }
 
     // K3 - Function / method
@@ -261,12 +270,11 @@ public class Tubes {
                     System.out.print("Pilih metode pengurutan (1: Descending, 2: Ascending): ");
                     int a = input.nextInt();
                     input.nextLine();
-                    if (a == 1) {
-                        bubbleSort2(ambilPengeluaran());
-                    } else {
-                        bubbleSort(ambilPengeluaran());
+                    if (a != 1 && a != 2) {
+                        System.out.println("Pilihan tidak tersedia!");
+                        break;
                     }
-                    urutkanPengeluaran(ambilPengeluaran());
+                    urutkanPengeluaran(ambilPengeluaran(), a);
                     break;
                 case 4:
                     System.out.print("Nominal yang dicari: ");
