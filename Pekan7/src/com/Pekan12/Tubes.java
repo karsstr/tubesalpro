@@ -180,6 +180,18 @@ public class Tubes {
         }
     }
 
+    public static void bubbleSort2(ArrayList<Integer> data) {
+            for (int i = 0; i < data.size() - 1; i++) {
+                for (int j = 0; j < data.size() - 1 - i; j++) {
+                    if (data.get(j) < data.get(j + 1)) {
+                        int sementara = data.get(j);
+                        data.set(j, data.get(j + 1));
+                        data.set(j + 1, sementara);
+                    }
+                }
+            }
+    }
+
     // K3 - Function / method | K7 - ArrayList | K9 - Binary search
     public static int binarySearch(ArrayList<Integer> data, int cari) {
         int awal = 0;
@@ -246,6 +258,14 @@ public class Tubes {
                     System.out.println("Rata-rata: Rp" + hitungRataRata(bulan));
                     break;
                 case 3:
+                    System.out.print("Pilih metode pengurutan (1: Descending, 2: Ascending): ");
+                    int a = input.nextInt();
+                    input.nextLine();
+                    if (a == 1) {
+                        bubbleSort2(ambilPengeluaran());
+                    } else {
+                        bubbleSort(ambilPengeluaran());
+                    }
                     urutkanPengeluaran(ambilPengeluaran());
                     break;
                 case 4:
